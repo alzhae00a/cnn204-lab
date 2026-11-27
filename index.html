@@ -309,9 +309,12 @@ nav.bar a.cl{padding:2px 4px;background:transparent}
 nav.bar{display:block;border-radius:0;height:auto}   /* undo the MNIST chart's .bar rule, which also matches this element */
 nav.bar .wrap.navrow{gap:10px;align-items:center;overflow:visible}
 nav.bar .navlinks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
-nav.bar .jump{flex:none;width:min(260px,40vw);font-size:.88rem;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+nav.bar .jump{flex:none;width:min(300px,34vw);font-size:.88rem;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 nav.bar .jump:hover{border-color:var(--teal)}
-@media (max-width:760px){nav.bar .navlinks{display:none}nav.bar .jump{flex:1;width:auto}}
+nav.bar .jump.jc{width:min(190px,22vw)}
+.lessonpick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:.9rem}
+.lessonpick select{flex:1 1 240px;max-width:460px;font-size:.9rem;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+@media (max-width:760px){nav.bar .navlinks{display:none}nav.bar .jump{flex:1 1 0;width:auto;min-width:0}nav.bar .jump.jc{flex:0 0 38%}}
 main [id],header [id]{scroll-margin-top:64px}
 .pg-stat .ctag{font-size:.7rem;margin-inline-end:4px}
 .pg-stat.c-cnn .pg-bar i,.pg-stat.c-ann .pg-bar i{background:var(--cc)}
@@ -431,23 +434,9 @@ footer{padding-block:40px;color:var(--muted);font-size:.82rem;border-top:1px sol
 <div dir="rtl" lang="ar">
 
 <nav class="bar" aria-label="أقسام الصفحة"><div class="wrap navrow">
-  <select class="jump" id="jump" aria-label="انتقل إلى قسم">
-    <option value="">انتقل إلى قسم…</option>
-    <optgroup label="عام"><option value="#progress">تقدمك</option></optgroup>
-    <optgroup label="CNN204 · الشبكات العصبية التلافيفية"><option value="#cnn204">بداية المادة</option><option value="#mnist">مثال MNIST</option><option value="#mnist-lab">ارسم رقمًا</option><option value="#mnist-steps">خطوات الحل</option><option value="#mnist-train">ماذا يحدث داخل model.fit</option><option value="#cnn-layers">3. الطبقات الأساسية في CNN</option><option value="#cnn-conv-lab">مختبر الالتفاف</option><option value="#cnn-shape">حاسبة الأبعاد</option><option value="#case">دراسة حالة: قطط أم كلاب</option><option value="#case-inspect">فحص البيانات</option><option value="#clean">تنظيف البيانات</option><option value="#labels">مراجعة الترميز</option><option value="#fe">هندسة الخصائص</option><option value="#fe-color">RGB أم Grayscale</option><option value="#fe-nb">جدول خصائص الصور</option><option value="#fe-quality">أعلام جودة الصور</option><option value="#fe-pre">المعالجة المسبقة Preprocessing</option><option value="#split">تقسيم البيانات</option><option value="#split-lab">نسب التقسيم</option><option value="#split-curves">Overfitting والإيقاف المبكر</option><option value="#split-leak">اكتشف التسرّب</option><option value="#split-nb">دراسة حالة التقسيم</option><option value="#cnn-aug">8. زيادة البيانات</option><option value="#cnn-forward">9. المرور الأمامي وأشكال الموترات</option><option value="#cnn-train">10. الخسارة وتحديث الفلاتر</option><option value="#cnn-tr-opt">سباق المحسّنات</option><option value="#cnn-adv">11. استراتيجيات تدريب متقدمة</option><option value="#cnn-adv-code">دراسة حالة: Transfer Learning</option><option value="#cnn-eval">12. التقييم العلمي: ROC و AUC</option><option value="#cnn-deploy">13. النشر ودورة الحياة</option></optgroup>
-    <optgroup label="ANN202 · الشبكات العصبية الاصطناعية"><option value="#ann202">بداية المادة</option><option value="#ann-setup">بيئة العمل</option><option value="#ann-problem">تحديد المشكلة</option><option value="#ann-nb">دفتر التنظيف والتهيئة</option><option value="#ann-missing">قرار القيم المفقودة</option><option value="#ann-scale">ماذا يفعل Standardization</option><option value="#ann-eda">التحليل الاستكشافي EDA</option><option value="#ann-inputs">بناء مدخلات النموذج</option><option value="#ann-build">بناء نموذج عصبي</option><option value="#ann-arch">ابنِ الشبكة: الإخراج والخسارة</option><option value="#ann-act">دوال التنشيط</option><option value="#ann-mlp">MLP يتدرب فعلًا</option><option value="#ann-thr">عتبة القرار</option><option value="#ann-forward">7. التغذية الأمامية</option><option value="#ann-fw-nb">تطبيق: مخرجات الطبقات</option><option value="#ann-loss">8. دالة الخسارة</option><option value="#ann-loss-nb">تطبيق: الخسارة توجه التعلم</option><option value="#ann-backprop">9. الانتشار الخلفي</option><option value="#ann-opt">10. المحسّنات ومعدل التعلم</option><option value="#ann-train">11. تدريب النموذج وتحسينه</option><option value="#ann-tr-nb">تطبيق: نموذج يحفظ ونموذج محصّن</option><option value="#ann-eval">12. تقويم النموذج</option><option value="#ann-deep">13. إضافة طبقات مخفية</option></optgroup>
-    <optgroup label="RNN204 · الشبكات العصبية المتكررة"><option value="#rnn204">بداية المادة</option><option value="#rnn-temp">حرارة اليوم الثامن</option><option value="#rnn-win">النوافذ: X و y</option><option value="#rnn-train">التدريب داخل المتصفح</option><option value="#rnn-act">النشاط التطبيقي</option><option value="#rnn-collect">جمع البيانات</option><option value="#rnn-clean">التنظيف والمعالجة</option><option value="#rnn-seq">نوافذ درجات الطلاب</option><option value="#rnn-fe">هندسة الخصائص الزمنية</option><option value="#rnn-fe-type">الهدف ونوع المشكلة</option><option value="#rnn-fe-enc">الترميز والتحجيم</option><option value="#rnn-fe-time">الخصائص الزمنية sin/cos</option><option value="#rnn-fe-win">Lag و Rolling والنوافذ</option><option value="#rnn-fe-nb">دراسة حالة: بيانات جاهزة لـ RNN</option><option value="#rnn-split">7. التقسيم الزمني للبيانات</option><option value="#rnn-split-nb">تطبيق: تقسيم النوافذ وتحجيمها</option><option value="#rnn-loop">8. إطار عملية التدريب</option><option value="#rnn-bptt">9. Forward Pass و BPTT</option><option value="#rnn-bptt-nb">تطبيق: حلقة تدريب يدوية</option><option value="#rnn-monitor">10. مراقبة التدريب</option><option value="#rnn-grad">11. تلاشي التدرج و LSTM و GRU</option></optgroup>
-    <optgroup label="NLP203 · معالجة اللغة الطبيعية"><option value="#nlp203">بداية المادة</option><option value="#nlp-setup">بيئة العمل</option><option value="#nlp-data">البيانات وعدم التوازن</option><option value="#nlp-load">قراءة الملف</option><option value="#nlp-clean">تنظيف النص</option><option value="#nlp-tok">التقطيع</option><option value="#nlp-stats">التكرار والطول</option></optgroup>
-    <optgroup label="مراجعة"><option value="#quiz">اختبر نفسك</option></optgroup>
-  </select>
-  <div class="navlinks">
-  <a href="#progress">تقدمك</a>
-  <span class="grp c-cnn"><a class="cl" href="#cnn204"><span class="ctag">CNN204</span></a><a href="#mnist">MNIST</a><a href="#mnist-lab">ارسم رقمًا</a><a href="#cnn-layers">الطبقات</a><a href="#mnist-steps">خطوات الحل</a><a href="#mnist-train">التدريب</a><a href="#case">دراسة الحالة</a><a href="#case-inspect">فحص البيانات</a><a href="#clean">تنظيف البيانات</a><a href="#labels">مراجعة الترميز</a><a href="#fe">هندسة الخصائص</a><a href="#split">تقسيم البيانات</a><a href="#cnn-aug">زيادة البيانات</a><a href="#cnn-forward">المرور الأمامي</a><a href="#cnn-train">تحديث الفلاتر</a><a href="#cnn-adv">تدريب متقدم</a><a href="#cnn-eval">التقييم</a><a href="#cnn-deploy">النشر</a></span>
-  <span class="grp c-ann"><a class="cl" href="#ann202"><span class="ctag">ANN202</span></a><a href="#ann-setup">بيئة العمل</a><a href="#ann-nb">دفتر البيانات</a><a href="#ann-eda">EDA</a><a href="#ann-inputs">مدخلات النموذج</a><a href="#ann-build">بناء النموذج</a><a href="#ann-forward">Forward</a><a href="#ann-loss">الخسارة</a><a href="#ann-backprop">Backprop</a><a href="#ann-opt">المحسّنات</a><a href="#ann-train">التدريب والتنظيم</a><a href="#ann-eval">التقويم</a><a href="#ann-deep">الطبقات المخفية</a></span>
-  <span class="grp c-rnn"><a class="cl" href="#rnn204"><span class="ctag">RNN204</span></a><a href="#rnn-temp">حرارة اليوم الثامن</a><a href="#rnn-train">التدريب</a><a href="#rnn-act">النشاط</a><a href="#rnn-collect">جمع البيانات</a><a href="#rnn-clean">التنظيف والمعالجة</a><a href="#rnn-fe">هندسة الخصائص</a><a href="#rnn-split">التقسيم</a><a href="#rnn-loop">إطار التدريب</a><a href="#rnn-bptt">BPTT</a><a href="#rnn-monitor">المراقبة</a><a href="#rnn-grad">التدرج و LSTM</a></span>
-  <span class="grp c-nlp"><a class="cl" href="#nlp203"><span class="ctag">NLP203</span></a><a href="#nlp-data">البيانات</a><a href="#nlp-load">قراءة الملف</a><a href="#nlp-clean">تنظيف النص</a><a href="#nlp-tok">التقطيع</a><a href="#nlp-stats">التكرار والطول</a></span>
-  <a href="#quiz">الاختبار</a>
-  </div>
+  <select class="jump jc" id="jumpC" aria-label="اختر المادة"><option value="">المادة…</option></select>
+  <select class="jump jl" id="jumpL" aria-label="اختر الدرس"><option value="">الدرس…</option></select>
+  <div class="navlinks" id="navLinks"></div>
 </div></nav>
 
 <header class="top wrap">
@@ -544,7 +533,7 @@ footer{padding-block:40px;color:var(--muted);font-size:.82rem;border-top:1px sol
 <div class="course-banner c-cnn" id="cnn204">
   <span class="ctag">CNN204</span>
   <h2>الشبكات العصبية التلافيفية</h2>
-  <p>خمسة مواضيع: مثال MNIST بشبكة كثيفة، ودراسة حالة القطط والكلاب، وتنظيف بيانات الصور، وهندسة الخصائص والمعالجة المسبقة، وتقسيم البيانات. كل ما يلي حتى بداية قسم ANN202 يخص هذه المادة.</p>
+  <p>اثنا عشر موضوعًا عمليًا بالترتيب: مثال MNIST، والطبقات الأساسية، ودراسة حالة القطط والكلاب، وتنظيف البيانات، وهندسة الخصائص، والتقسيم، وزيادة البيانات، والتدريب (المرور الأمامي ثم الخسارة وتحديث الفلاتر)، والاستراتيجيات المتقدمة، والتقييم، والنشر.</p>
 </div>
 
 <!-- ============ MNIST ============ -->
@@ -1641,7 +1630,7 @@ if __name__ == "__main__":
 <div class="course-banner c-ann" id="ann202">
   <span class="ctag">ANN202</span>
   <h2>الشبكات العصبية الاصطناعية: التنبؤ بنجاح الطالب</h2>
-  <p>مادة مستقلة عن CNN204، بمثال واحد من البداية للنهاية: تجهيز Colab، ثم تنظيف بيانات الطلاب وتهيئتها، ثم التحليل الاستكشافي، ثم بناء مدخلات النموذج، ثم بناء نموذج عصبي وتدريبه.</p>
+  <p>مادة مستقلة عن CNN204، بمثال واحد من البداية للنهاية: تجهيز Colab، ثم تنظيف بيانات الطلاب وتهيئتها، ثم التحليل الاستكشافي، ثم بناء مدخلات النموذج، ثم بناء نموذج عصبي، ثم التغذية الأمامية والخسارة والانتشار الخلفي والمحسّنات، ثم التدريب والتنظيم والتقويم، وأخيرًا تعميق الشبكة بطبقات مخفية.</p>
 </div>
 
 <section class="unitsec" id="ann">
@@ -6445,20 +6434,79 @@ $("#pgYes").onclick=()=>{Progress.clear();$("#pgConfirm").hidden=true;$("#pgRese
 refreshPanel();
 Progress.connect().then(changed=>{if(changed)rehydrate();});
 
-/* nav highlight */
-const links=[...document.querySelectorAll("nav.bar a")],jump=$("#jump"),jumpTo=[...jump.options].map(o=>o.value).filter(Boolean);
-// the current section = the last target whose top has passed 40% of the screen height
+/* navigation: one ordered map of every course → lesson (topic order) → parts; drives the sticky dropdowns, the bar links and the course banners */
+const NAV=[
+ {c:"gen",tag:"عام",t:"عام",start:"#progress",L:[{n:"",t:"تقدمك",a:"#progress"}]},
+ {c:"cnn",tag:"CNN204",t:"الشبكات العصبية التلافيفية",start:"#cnn204",L:[
+  {n:"الثاني",t:"مثال تطبيقي: MNIST",s:"MNIST",a:"#mnist",p:[["#mnist-lab","ارسم رقمًا"],["#mnist-steps","خطوات الحل"],["#mnist-train","ماذا يحدث داخل model.fit"]]},
+  {n:"الثالث",t:"الطبقات الأساسية في CNN",s:"الطبقات",a:"#cnn-layers",p:[["#cnn-conv-lab","مختبر الالتفاف"],["#cnn-shape","حاسبة الأبعاد"],["#cnn-mistakes","أخطاء شائعة"],["#cnn-layers-code","CNN بسيط في Keras"]]},
+  {n:"الرابع",t:"دراسة حالة: قطط أم كلاب",s:"دراسة الحالة",a:"#case",p:[["#case-inspect","فحص البيانات"]]},
+  {n:"الخامس",t:"تنظيف البيانات",s:"التنظيف",a:"#clean",p:[["#labels","مراجعة الترميز"]]},
+  {n:"السادس",t:"هندسة الخصائص",s:"هندسة الخصائص",a:"#fe",p:[["#fe-color","RGB أم Grayscale"],["#fe-nb","جدول خصائص الصور"],["#fe-quality","أعلام جودة الصور"],["#fe-pre","المعالجة المسبقة"]]},
+  {n:"السابع",t:"تقسيم البيانات",s:"التقسيم",a:"#split",p:[["#split-lab","نسب التقسيم"],["#split-curves","Overfitting والإيقاف المبكر"],["#split-leak","اكتشف التسرّب"],["#split-nb","دراسة حالة التقسيم"]]},
+  {n:"الثامن",t:"زيادة البيانات",s:"زيادة البيانات",a:"#cnn-aug",p:[["#cnn-aug-lab","مختبر التحويلات"],["#cnn-aug-q","هل التحويل مناسب؟"],["#cnn-aug-code","الكود"]]},
+  {n:"التاسع",t:"التدريب: المرور الأمامي",s:"المرور الأمامي",a:"#cnn-forward",p:[["#cnn-fw-trace","تتبّع شكل الموتر"]]},
+  {n:"العاشر",t:"الخسارة وتحديث الفلاتر",s:"تحديث الفلاتر",a:"#cnn-train",p:[["#cnn-tr-filter","فلتر يتعلّم"],["#cnn-tr-opt","سباق المحسّنات"]]},
+  {n:"الحادي عشر",t:"استراتيجيات تدريب متقدمة",s:"تدريب متقدم",a:"#cnn-adv",p:[["#cnn-adv-lr","جدولة η وتهيئة الأوزان"],["#cnn-adv-code","دراسة الحالة: Transfer Learning"]]},
+  {n:"الثاني عشر",t:"التقييم العلمي",s:"التقييم",a:"#cnn-eval",p:[["#cnn-ev-roc","ROC و AUC"],["#cnn-ev-code","الكود"]]},
+  {n:"الثالث عشر",t:"النشر ودورة الحياة",s:"النشر",a:"#cnn-deploy",p:[["#cnn-dep-mode","train() أم eval()"],["#cnn-dep-mon","المراقبة بعد النشر"],["#cnn-dep-code","من ملف أوزان إلى خدمة"]]}]},
+ {c:"ann",tag:"ANN202",t:"الشبكات العصبية الاصطناعية",start:"#ann202",L:[
+  {n:"الثاني والثالث",t:"بيئة العمل وتحديد المشكلة",s:"بيئة العمل",a:"#ann-setup",p:[["#ann-problem","تحديد المشكلة"]]},
+  {n:"الثالث",t:"التنظيف والتهيئة",s:"دفتر البيانات",a:"#ann-nb",p:[["#ann-missing","قرار القيم المفقودة"],["#ann-scale","ماذا يفعل Standardization"]]},
+  {n:"الرابع",t:"التحليل الاستكشافي EDA",s:"EDA",a:"#ann-eda",p:[]},
+  {n:"الخامس",t:"بناء مدخلات النموذج",s:"المدخلات",a:"#ann-inputs",p:[]},
+  {n:"السادس",t:"بناء نموذج عصبي",s:"بناء النموذج",a:"#ann-build",p:[["#ann-family","عائلة النموذج"],["#ann-arch","الإخراج والخسارة"],["#ann-act","دوال التنشيط"],["#ann-mlp","MLP يتدرب فعلًا"],["#ann-thr","عتبة القرار"]]},
+  {n:"السابع",t:"التغذية الأمامية",s:"Forward",a:"#ann-forward",p:[["#ann-fw-lab","مخرجات كل طبقة"],["#ann-fw-nb","التطبيق العملي"]]},
+  {n:"الثامن",t:"دالة الخسارة",s:"الخسارة",a:"#ann-loss",p:[["#ann-loss-reg","MSE و MAE و BCE"],["#ann-loss-nb","التطبيق العملي"]]},
+  {n:"التاسع",t:"الانتشار الخلفي",s:"Backprop",a:"#ann-backprop",p:[["#ann-bp-lab","خطوة تعلم واحدة"],["#ann-bp-code","تصنيف وانحدار"]]},
+  {n:"العاشر",t:"المحسّنات ومعدل التعلم",s:"المحسّنات",a:"#ann-opt",p:[["#ann-opt-lab","SGD مقابل Adam"],["#ann-opt-code","الكود والأسئلة"]]},
+  {n:"الحادي عشر",t:"تدريب النموذج وتحسينه",s:"التدريب والتنظيم",a:"#ann-train",p:[["#ann-tr-it","Epoch و Batch و Iteration"],["#ann-tr-nb","نموذج يحفظ ونموذج محصّن"]]},
+  {n:"الثاني عشر",t:"تقويم النموذج",s:"التقويم",a:"#ann-eval",p:[["#ann-ev-cm","مصفوفة الإرباك"],["#ann-ev-nb","دورة تقييم كاملة"],["#ann-ev-reg","الانحدار والأسئلة"]]},
+  {n:"الثالث عشر",t:"إضافة طبقات مخفية",s:"الطبقات المخفية",a:"#ann-deep",p:[["#ann-deep-lab","بلا طبقات مقابل طبقتين"],["#ann-deep-code","الكود والأسئلة"]]}]},
+ {c:"rnn",tag:"RNN204",t:"الشبكات العصبية المتكررة",start:"#rnn204",L:[
+  {n:"الثاني",t:"التنبؤ بحرارة اليوم الثامن",s:"حرارة اليوم الثامن",a:"#rnn-temp",p:[["#rnn-win","النوافذ: X و y"],["#rnn-train","التدريب داخل المتصفح"]]},
+  {n:"الثالث",t:"نشاط تطبيقي",s:"النشاط",a:"#rnn-act",p:[]},
+  {n:"الرابع",t:"جمع بيانات متتابعة",s:"جمع البيانات",a:"#rnn-collect",p:[]},
+  {n:"الخامس",t:"التنظيف والمعالجة",s:"التنظيف",a:"#rnn-clean",p:[["#rnn-seq","نوافذ درجات الطلاب"]]},
+  {n:"السادس",t:"هندسة الخصائص الزمنية",s:"هندسة الخصائص",a:"#rnn-fe",p:[["#rnn-fe-type","الهدف ونوع المشكلة"],["#rnn-fe-enc","الترميز والتحجيم"],["#rnn-fe-time","الخصائص الزمنية sin/cos"],["#rnn-fe-win","Lag و Rolling والنوافذ"],["#rnn-fe-nb","دراسة حالة: بيانات جاهزة لـ RNN"]]},
+  {n:"السابع",t:"التقسيم الزمني للبيانات",s:"التقسيم",a:"#rnn-split",p:[["#rnn-split-time","زمني أم عشوائي؟"],["#rnn-split-leak","أنواع التسرّب"],["#rnn-split-nb","التطبيق العملي"]]},
+  {n:"الثامن",t:"إطار عملية التدريب",s:"إطار التدريب",a:"#rnn-loop",p:[["#rnn-loop-batch","Epoch و Batch"],["#rnn-loop-lr","معدل التعلم"]]},
+  {n:"التاسع",t:"Forward Pass و BPTT",s:"BPTT",a:"#rnn-bptt",p:[["#rnn-bptt-lab","BPTT خطوة بخطوة"],["#rnn-bptt-nb","حلقة تدريب يدوية"]]},
+  {n:"العاشر",t:"مراقبة التدريب",s:"المراقبة",a:"#rnn-monitor",p:[["#rnn-mon-lab","اقرأ المنحنيات"],["#rnn-mon-act","نشاط التشخيص"],["#rnn-mon-best","أفضل Epoch"],["#rnn-mon-code","Callbacks و Regularization"]]},
+  {n:"الحادي عشر",t:"تلاشي التدرج و LSTM و GRU",s:"التدرج و LSTM",a:"#rnn-grad",p:[["#rnn-grad-lab","تدفق التدرج"],["#rnn-grad-clip","Clipping و LSTM و GRU"],["#rnn-grad-act","نشاط تحليلي"],["#rnn-grad-code","الكود"]]}]},
+ {c:"nlp",tag:"NLP203",t:"معالجة اللغة الطبيعية",start:"#nlp203",L:[
+  {n:"الثالث",t:"تجهيز النصوص وتنظيفها",s:"تجهيز النصوص",a:"#nlp-setup",p:[["#nlp-data","البيانات وعدم التوازن"],["#nlp-load","قراءة الملف"],["#nlp-clean","تنظيف النص"]]},
+  {n:"الرابع",t:"التقطيع Tokenization",s:"التقطيع",a:"#nlp-tok",p:[["#nlp-stats","التكرار والطول"]]}]},
+ {c:"quiz",tag:"الاختبار",t:"مراجعة",start:"#quiz",L:[{n:"",t:"اختبر نفسك",a:"#quiz"}]}];
+NAV.forEach(C=>C.L=C.L.filter(l=>$(l.a)).map(l=>Object.assign(l,{p:(l.p||[]).filter(x=>$(x[0]))})));
+const lessonName=l=>l.n?"الموضوع "+l.n+": "+l.t:l.t;
+const jumpC=$("#jumpC"),jumpL=$("#jumpL"),navBox=$("#navLinks");
+NAV.forEach(C=>jumpC.appendChild(el("option",{value:C.c,title:C.t},C.tag)));
+function fillLessons(c){const C=NAV.find(x=>x.c===c);jumpL.innerHTML='<option value="">الدرس…</option>';if(!C)return;
+  if(C.L.length===1&&!C.L[0].p){jumpL.appendChild(el("option",{value:C.L[0].a},esc(C.L[0].t)));return;}
+  jumpL.appendChild(el("option",{value:C.start},"بداية المادة"));
+  C.L.forEach(l=>{const g=el("optgroup",{label:lessonName(l)});g.appendChild(el("option",{value:l.a},esc(l.n?"الموضوع "+l.n+" · بداية الدرس":l.t)));l.p.forEach(([h,t])=>g.appendChild(el("option",{value:h},esc("↳ "+t))));jumpL.appendChild(g);});}
+navBox.innerHTML=NAV.map(C=>C.c==="gen"||C.c==="quiz"?'<a href="'+C.start+'">'+C.L[0].t+'</a>':'<span class="grp c-'+C.c+'"><a class="cl" href="'+C.start+'"><span class="ctag">'+C.tag+'</span></a>'+C.L.map(l=>'<a href="'+l.a+'" title="'+esc(lessonName(l))+'">'+esc(l.s||l.t)+'</a>').join("")+'</span>').join("");
+// each course banner gets its own ordered lesson list
+NAV.filter(C=>$(C.start)&&$(C.start).classList.contains("course-banner")).forEach(C=>{const box=el("label",{class:"lessonpick"},"<span>دروس المادة بالترتيب:</span>"),s=el("select",{"aria-label":"دروس "+C.tag});
+  s.innerHTML='<option value="">اختر درسًا…</option>'+C.L.map(l=>'<option value="'+l.a+'">'+esc(lessonName(l))+'</option>').join("");s.onchange=()=>{goTo(s.value);s.value="";};box.appendChild(s);$(C.start).appendChild(box);});
+function goTo(h){const t=h&&document.querySelector(h);if(!t)return;t.scrollIntoView({behavior:"instant",block:"start"});   // instant: the page is long, a smooth scroll would take seconds
+  try{history.replaceState(null,"",h);}catch(e){}navSync();}
+/* nav highlight: the current place = the last target whose top has passed 40% of the screen height */
+const links=[...navBox.querySelectorAll("a")],ALL=[];
+NAV.forEach(C=>{if(C.c!=="gen"&&C.c!=="quiz")ALL.push([C.start,C.c]);C.L.forEach(l=>{ALL.push([l.a,C.c]);l.p.forEach(x=>ALL.push([x[0],C.c]));});});
 const targetsOf=hs=>hs.map(h=>[h,document.querySelector(h)]).filter(x=>x[1]);
-const linkT=targetsOf(links.map(a=>a.getAttribute("href"))),jumpT=targetsOf(jumpTo);
+const linkT=targetsOf(links.map(a=>a.getAttribute("href"))),allT=targetsOf(ALL.map(x=>x[0])),courseOf=Object.fromEntries(ALL.map(([h,c])=>[h,c]));
 function current(ts){const y=innerHeight*0.4;let cur="",best=-Infinity;for(const [h,t] of ts){const top=t.getBoundingClientRect().top;if(top<=y&&top>best){best=top;cur=h;}}return cur;}
 let navTimer=0;
-function navSync(){navTimer=0;const l=current(linkT),j=current(jumpT);links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===l));if(jump.value!==j)jump.value=j;}
-addEventListener("scroll",()=>{if(!navTimer)navTimer=setTimeout(navSync,100);},{passive:true});navSync();
-// the dropdown: jump to the chosen section (the sticky bar stays on screen, scroll-margin keeps the heading clear of it)
-jump.onchange=()=>{const t=jump.value&&document.querySelector(jump.value);if(!t)return;
-  t.scrollIntoView({behavior:"instant",block:"start"});   // instant: the page is long, a smooth scroll would take seconds
-  try{history.replaceState(null,"",jump.value);}catch(e){}};
-})();
+function navSync(){navTimer=0;const l=current(linkT),j=current(allT),c=courseOf[j]||"";links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===l));
+  if(jumpC.value!==c){jumpC.value=c;fillLessons(c);}if(jumpL.value!==j)jumpL.value=j;
+  const on=navBox.querySelector("a.on");if(on&&innerWidth>760){const r=on.getBoundingClientRect(),b=navBox.getBoundingClientRect();if(r.left<b.left||r.right>b.right)navBox.scrollLeft+=r.left-b.left-(b.width-r.width)/2;}}
+addEventListener("scroll",()=>{if(!navTimer)navTimer=setTimeout(navSync,100);},{passive:true});
+addEventListener("scrollend",()=>{clearTimeout(navTimer);navSync();});addEventListener("load",()=>setTimeout(()=>{let t=null;try{t=location.hash&&document.querySelector(decodeURIComponent(location.hash));}catch(e){}if(t)t.scrollIntoView({behavior:"instant",block:"start"});navSync();},50));   // labs above grow after load, so re-align to a linked section
+jumpC.onchange=()=>{const C=NAV.find(x=>x.c===jumpC.value);fillLessons(jumpC.value);if(C)goTo(C.start);};
+jumpL.onchange=()=>goTo(jumpL.value);
+fillLessons("");navSync();})();
 </script>
 </body>
 </html>

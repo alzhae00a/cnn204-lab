@@ -874,6 +874,8 @@ Total params: 421,642
         <div class="kv"><span>class_name (اسم المجلد)</span><span id="lpDir">—</span></div>
         <div class="kv"><span>class_to_label[class_name]</span><span id="lpLbl">—</span></div>
         <pre class="code" style="margin-top:4px">class_to_label = {"cats": 0, "dogs": 1}
+image_paths = []
+labels = []
 for class_name, label in class_to_label.items():
     class_dir = DATA_DIR / class_name
     for img_path in class_dir.glob("*.*"):  # jpg/png/...
@@ -3273,6 +3275,7 @@ const XL={
      ['print("Predicted digit:", predicted_class)',"نطبع الرقم الذي توقعه النموذج."],
      ['print("True label:", y_test[0])',"نطبع الإجابة الصحيحة لنقارنها بالتوقع."]],
  label:[['class_to_label = {"cats": 0, "dogs": 1}',"قاموس يربط اسم كل مجلد برقم: القطط 0 والكلاب 1."],
+     ["image_paths = []","قائمة فارغة سنضع فيها مسار كل صورة."],["labels = []","وقائمة فارغة موازية لرقم فئة كل صورة."],
      ["for class_name, label in class_to_label.items():","نمر على المجلدين واحدًا واحدًا، ومع كل مجلد رقمه."],
      ["class_dir = DATA_DIR / class_name","نبني مسار المجلد الحالي، مثل data/cats_and_dogs/cats."],
      ['class_dir.glob("*.*")',"يجلب كل الملفات داخل المجلد مهما كان امتدادها (jpg أو png…)."],
